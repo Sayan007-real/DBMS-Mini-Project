@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniERP - Signup</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+    overflow-x:hidden;
+}
+
+/* Background Glow */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:350px;
+    height:350px;
+    background:#2563eb;
+    border-radius:50%;
+    filter:blur(160px);
+    top:-100px;
+    right:-100px;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:#0891b2;
+    border-radius:50%;
+    filter:blur(160px);
+    bottom:-100px;
+    left:-100px;
+    z-index:-1;
+}
+
+/* Container */
+
+.signup-container{
+    width:100%;
+    max-width:850px;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+
+/* Logo */
+
+.logo{
+    text-align:center;
+    font-size:38px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.subtitle{
+    text-align:center;
+    color:#94a3b8;
+    margin-top:10px;
+    margin-bottom:30px;
+}
+
+/* Role Nav */
+
+.role-nav{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.role-btn{
+    flex:1;
+    min-width:120px;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    color:#cbd5e1;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.role-btn:hover,
+.role-btn.active{
+    background:linear-gradient(135deg,#38bdf8,#2563eb);
+    color:white;
+}
+
+/* Form */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.full-width{
+    grid-column:1/-1;
+}
+
+label{
+    margin-bottom:8px;
+    color:#cbd5e1;
+}
+
+input,
+select,
+textarea{
+    padding:14px;
+    border-radius:15px;
+    border:none;
+    outline:none;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    border:1px solid transparent;
+}
+/* Gender Dropdown Styling */
+
+select{
+    padding:14px;
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,0.15);
+    outline:none;
+    background:#1e293b;
+    color:#ffffff;
+    font-size:15px;
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+    -moz-appearance:none;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 15px center;
+    padding-right:45px;
+}
+
+select:focus{
+    border-color:#38bdf8;
+    box-shadow:0 0 10px rgba(56,189,248,0.4);
+}
+
+select option{
+    background:#0f172a;
+    color:#ffffff;
+    padding:10px;
+}
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#38bdf8;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#94a3b8;
+}
+
+textarea{
+    resize:none;
+    min-height:100px;
+}
+
+/* Password */
+
+.password-wrapper{
+    position:relative;
+}
+
+.toggle-password{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    color:#94a3b8;
+    font-size:14px;
+}
+
+/* Role Fields */
+
+.role-fields{
+    display:none;
+}
+
+.role-fields.active{
+    display:contents;
+}
+
+/* Button */
+
+.signup-btn{
+    width:100%;
+    margin-top:25px;
+    padding:16px;
+    border:none;
+    border-radius:20px;
+    background:linear-gradient(135deg,#38bdf8,#2563eb);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.signup-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* Links */
+
+.extra-links{
+    margin-top:25px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.extra-links a{
+    text-decoration:none;
+    color:#38bdf8;
+}
+
+.extra-links a:hover{
+    text-decoration:underline;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.form-grid{
+    grid-template-columns:1fr;
+}
+
+.signup-container{
+    padding:30px;
+}
+
+.extra-links{
+    flex-direction:column;
+    text-align:center;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-container">
+
+    <div class="logo">
+        Uni<span>ERP</span>
+    </div>
+
+    <p class="subtitle">
+        Create Your University ERP Account
+    </p>
+
+    <!-- Role Navigation -->
+
+    <div class="role-nav">
+        <button class="role-btn active" data-role="student">Student</button>
+        <button class="role-btn" data-role="faculty">Faculty</button>
+        <button class="role-btn" data-role="accounts">Accounts</button>
+        <button class="role-btn" data-role="admin">Admin</button>
+    </div>
+
+    <form>
+
+        <div class="form-grid">
+
+            <!-- Common Fields -->
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter full name">
+            </div>
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" placeholder="Choose username">
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="Enter email">
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter phone number">
+            </div>
+
+            <div class="input-group">
+                <label>Gender</label>
+
+                <select>
+                    <option value="" selected disabled>
+                        Select Gender
+                    </option>
+
+                    <option value="Male">
+                        Male
+                    </option>
+
+                    <option value="Female">
+                        Female
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Date of Birth</label>
+                <input type="date">
+            </div>
+
+            <div class="input-group full-width">
+                <label>Address</label>
+                <textarea placeholder="Enter address"></textarea>
+            </div>
+
+            <!-- Student Fields -->
+
+            <div class="role-fields active student">
+
+                <div class="input-group">
+                    <label>Roll Number</label>
+                    <input type="text" placeholder="Enter roll number">
+                </div>
+
+                <div class="input-group">
+                    <label>Department</label>
+                    <input type="text" placeholder="Department">
+                </div>
+
+                <div class="input-group">
+                    <label>Semester</label>
+                    <input type="text" placeholder="Semester">
+                </div>
+
+                <div class="input-group">
+                    <label>Program / Course</label>
+                    <input type="text" placeholder="Program">
+                </div>
+
+            </div>
+
+            <!-- Faculty Fields -->
+
+            <div class="role-fields faculty">
+
+                <div class="input-group">
+                    <label>Faculty ID</label>
+                    <input type="text" placeholder="Faculty ID">
+                </div>
+
+                <div class="input-group">
+                    <label>Department</label>
+                    <input type="text" placeholder="Department">
+                </div>
+
+                <div class="input-group">
+                    <label>Designation</label>
+                    <input type="text" placeholder="Designation">
+                </div>
+
+            </div>
+
+            <!-- Accounts Fields -->
+
+            <div class="role-fields accounts">
+
+                <div class="input-group">
+                    <label>Employee ID</label>
+                    <input type="text" placeholder="Employee ID">
+                </div>
+
+                <div class="input-group">
+                    <label>Access Level</label>
+                    <input type="text" placeholder="Access Level">
+                </div>
+
+            </div>
+
+            <!-- Admin Fields -->
+
+            <div class="role-fields admin">
+
+                <div class="input-group">
+                    <label>Admin ID</label>
+                    <input type="text" placeholder="Admin ID">
+                </div>
+
+                <div class="input-group">
+                    <label>Security Access Code</label>
+                    <input type="text" placeholder="Access Code">
+                </div>
+
+            </div>
+
+            <!-- Password -->
+
+            <div class="input-group">
+                <label>Password</label>
+
+                <div class="password-wrapper">
+                    <input type="password" id="password" placeholder="Password">
+                    <span class="toggle-password" onclick="togglePassword('password',this)">Show</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+
+                <div class="password-wrapper">
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+                    <span class="toggle-password" onclick="togglePassword('confirmPassword',this)">Show</span>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="signup-btn">
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="extra-links">
+        <a href="Login.html">Already have an account? Login</a>
+        <a href="Landing.html">← Back to Home</a>
+    </div>
+
+</div>
+
+<script>
+
+/* ==========================
+   PASSWORD TOGGLE
+========================== */
+
+function togglePassword(id, el){
+
+    const input =
+    document.getElementById(id);
+
+    if(input.type === "password"){
+
+        input.type = "text";
+        el.innerText = "Hide";
+
+    } else {
+
+        input.type = "password";
+        el.innerText = "Show";
+    }
+}
+
+/* ==========================
+   ROLE SWITCHING
+========================== */
+
+const buttons =
+document.querySelectorAll('.role-btn');
+
+const sections =
+document.querySelectorAll('.role-fields');
+
+let selectedRole = "student";
+
+buttons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        buttons.forEach(btn =>
+            btn.classList.remove('active')
+        );
+
+        button.classList.add('active');
+
+        selectedRole =
+        button.dataset.role;
+
+        sections.forEach(section =>
+            section.classList.remove('active')
+        );
+
+        document
+        .querySelector('.' + selectedRole)
+        .classList.add('active');
+    });
+});
+
+/* ==========================
+   SIGNUP API
+========================== */
+
+document.querySelector("form")
+.addEventListener(
+"submit",
+async function(e){
+
+    e.preventDefault();
+
+    try {
+
+        const formData = {
+
+            fullName:
+            document.querySelector(
+                'input[placeholder="Enter full name"]'
+            ).value,
+
+            username:
+            document.querySelector(
+                'input[placeholder="Choose username"]'
+            ).value,
+
+            email:
+            document.querySelector(
+                'input[type="email"]'
+            ).value,
+
+            phone:
+            document.querySelector(
+                'input[placeholder="Enter phone number"]'
+            ).value,
+
+            password:
+            document.getElementById(
+                "password"
+            ).value,
+
+            role:
+            selectedRole,
+
+            gender:
+            document.querySelector(
+                "select"
+            ).value,
+
+            dob:
+            document.querySelector(
+                'input[type="date"]'
+            ).value,
+
+            address:
+            document.querySelector(
+                "textarea"
+            ).value,
+
+            /* STUDENT */
+
+            rollNumber:
+            document.querySelector(
+                'input[placeholder="Enter roll number"]'
+            )?.value || "",
+
+            department:
+            document.querySelectorAll(
+                'input[placeholder="Department"]'
+            )[0]?.value || "",
+
+            semester:
+            document.querySelector(
+                'input[placeholder="Semester"]'
+            )?.value || "",
+
+            program:
+            document.querySelector(
+                'input[placeholder="Program"]'
+            )?.value || "",
+
+            /* FACULTY */
+
+            facultyCode:
+            document.querySelector(
+                'input[placeholder="Faculty ID"]'
+            )?.value || "",
+
+            department: document.querySelector(
+                '.faculty input[placeholder="Department"]'
+            )?.value || "",
+
+            designation:
+            document.querySelector(
+                'input[placeholder="Designation"]'
+            )?.value || "",
+
+            /* ACCOUNTS */
+
+            employeeId:
+            document.querySelector(
+                'input[placeholder="Employee ID"]'
+            )?.value || "",
+
+            accessLevel:
+            document.querySelector(
+                'input[placeholder="Access Level"]'
+            )?.value || "",
+
+            /* ADMIN */
+
+            adminCode:
+            document.querySelector(
+                'input[placeholder="Admin ID"]'
+            )?.value || "",
+
+            securityAccessCode:
+            document.querySelector(
+                'input[placeholder="Access Code"]'
+            )?.value || ""
+        };
+
+        const response =
+        await fetch(
+        "http://localhost:5000/api/auth/signup",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+            body:
+            JSON.stringify(formData)
+        });
+
+        const data =
+        await response.json();
+
+        if(data.success){
+
+            alert(
+                "Signup Successful!"
+            );
+
+            window.location.href =
+            "Login.html";
+
+        } else {
+
+            alert(
+                data.message ||
+                data.error
+            );
+        }
+
+    } catch(error){
+
+        console.error(error);
+
+        alert(
+            "Signup Failed"
+        );
+    }
+});
+</script>
+
+
+</body>
+</html>

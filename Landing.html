@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>University ERP System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background: #0f172a;
+    color:white;
+}
+
+/* NAVBAR */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    backdrop-filter: blur(15px);
+    background: rgba(15,23,42,0.75);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.navbar{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#fff;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#dbeafe;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+.auth-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.btn{
+    padding:12px 24px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.4s ease;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.login-btn{
+    background:transparent;
+    border:2px solid #38bdf8;
+    color:#38bdf8;
+}
+
+.signup-btn{
+    background:linear-gradient(135deg,#38bdf8,#2563eb);
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:120px 8%;
+    background:
+    radial-gradient(circle at top right,#1d4ed8,transparent 20%),
+    radial-gradient(circle at bottom left,#0891b2,transparent 20%);
+}
+
+.hero-content h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-content span{
+    color:#38bdf8;
+}
+
+.quote{
+    font-size:1.2rem;
+    color:#94a3b8;
+    margin-bottom:20px;
+    font-style:italic;
+}
+
+.hero p{
+    max-width:850px;
+    margin:auto;
+    color:#cbd5e1;
+    line-height:1.9;
+    font-size:18px;
+}
+
+.hero-buttons{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+/* SECTION */
+
+section{
+    padding:90px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.8rem;
+    margin-bottom:50px;
+}
+
+.section-title span{
+    color:#38bdf8;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding:35px;
+    border-radius:20px;
+    transition:0.4s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:#38bdf8;
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#38bdf8;
+}
+
+/* TECH */
+
+.tech-stack{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.tech{
+    background:rgba(255,255,255,0.05);
+    padding:20px 30px;
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+/* ORACLE */
+
+.oracle-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#020617;
+    padding:70px 10%;
+    text-align:center;
+}
+
+footer h2{
+    margin-bottom:20px;
+}
+
+.footer-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.contact-btn{
+    background:#38bdf8;
+    color:#000;
+}
+
+.report-btn{
+    background:#ef4444;
+    color:white;
+}
+
+footer p{
+    margin-top:30px;
+    color:#94a3b8;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.hero-content h1{
+    font-size:2.5rem;
+}
+
+.navbar{
+    flex-direction:column;
+    gap:20px;
+}
+
+.nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">
+            Uni<span>ERP</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#modules">Modules</a>
+            <a href="#tech">Tech Stack</a>
+            <a href="#oracle">Oracle</a>
+        </div>
+
+        <div class="auth-buttons">
+            <a href="Login.html" class="btn login-btn">Login</a>
+            <a href="Signup.html" class="btn signup-btn">Sign Up</a>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <p class="quote">
+            “Empowering Education Through Smart Digital Transformation”
+        </p>
+
+        <h1>
+            Welcome to <span>University ERP System</span>
+        </h1>
+
+        <p>
+            A powerful, enterprise-grade university management platform
+            designed to streamline academic operations, automate workflows,
+            improve student engagement, manage attendance, examinations,
+            fee payments, faculty activities, and administrative processes
+            through an intelligent ERP ecosystem.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="Login.html" class="btn signup-btn">
+                Get Started
+            </a>
+
+            <a href="Login.html" class="btn login-btn">
+                Explore Features
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <h2 class="section-title">
+        About <span>ERP System</span>
+    </h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Student Management</h3>
+            <p>
+                Manage student registration, profiles,
+                academic records, and enrollment seamlessly.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+            <p>
+                Smart attendance tracking and monitoring
+                with real-time updates.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Examination</h3>
+            <p>
+                Schedule exams, manage grades,
+                publish results and reports efficiently.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Fee Payment</h3>
+            <p>
+                Secure fee collection system with payment
+                tracking and automated receipts.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Faculty Portal</h3>
+            <p>
+                Faculty dashboard for attendance,
+                grading, reports and communication.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- TECH -->
+
+<section id="tech">
+    <h2 class="section-title">
+        Technology <span>Stack</span>
+    </h2>
+
+    <div class="tech-stack">
+        <div class="tech">React + Vite</div>
+        <div class="tech">Node.js + Express</div>
+        <div class="tech">REST API</div>
+        <div class="tech">Oracle Database</div>
+        <div class="tech">JWT Authentication</div>
+        <div class="tech">RBAC Security</div>
+    </div>
+</section>
+
+<!-- ORACLE -->
+
+<section id="oracle">
+    <h2 class="section-title">
+        Oracle <span>Concepts</span>
+    </h2>
+
+    <div class="oracle-list">
+
+        <div class="card">
+            <h3>Views</h3>
+            <p>
+                Simplifies data access and reporting
+                using virtual database tables.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Triggers</h3>
+            <p>
+                Automates actions such as attendance
+                logging and fee updates.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Sequences</h3>
+            <p>
+                Auto-generates unique IDs for students,
+                exams, payments and more.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Role-Based Access</h3>
+            <p>
+                Secure access control for Admin,
+                Faculty, Students and Accounts.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>Get In Touch</h2>
+
+    <p>
+        Have questions, feedback, or need support?
+        Reach out to us or report an issue instantly.
+    </p>
+
+    <div class="footer-buttons">
+        <a href="#" class="btn contact-btn">
+            Contact Us
+        </a>
+
+        <a href="#" class="btn report-btn">
+            Report Issue
+        </a>
+    </div>
+
+    <p>
+        © 2026 University ERP System | Designed for Smart Education
+    </p>
+</footer>
+
+</body>
+</html>
